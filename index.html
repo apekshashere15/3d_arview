@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My 3D Chair Model</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-orbit-controls-component@master/dist/aframe-orbit-controls-component.min.js"></script>
+
+  </head>
+  <body>
+    <a-scene>
+      <!-- Lighting -->
+      <a-entity light="type: ambient; color: #FFF"></a-entity>
+      <a-entity light="type: directional; intensity: 1.0" position="1 2 1"></a-entity>
+
+      <!-- Camera -->
+<a-entity 
+  id="rig"
+  position="0 2 8"
+  orbit-controls="target: 0 0 0; enableDamping: true; dampingFactor: 0.1;
+                  minDistance: 2; maxDistance: 20; rotateSpeed: 0.4;
+                  zoomSpeed: 0.8; enableZoom: true;">
+  <a-entity camera></a-entity>
+</a-entity>
+
+
+      <!-- Sky and Ground -->
+      <a-sky color="#ECECEC"></a-sky>
+      <a-plane rotation="-90 0 0" width="10" height="10" color="#ccc"></a-plane>
+
+      <!-- Your 3D Chair Model -->
+      <a-entity 
+        gltf-model="scene.gltf"
+        position="0 0 -8" 
+        scale="0.02 0.02 0.02"
+        rotation="0 30 0"
+        animation="property: rotation; to: 0 390 0; loop: true; dur: 8000">
+      </a-entity>
+      <a-scene webxr="optionalFeatures: hit-test;"></a-scene>
+    </a-scene>
+  </body>
+</html>
